@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ProNet – AI Professional Networking</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- AUTH SCREEN -->
+<div id="auth-screen" class="screen active">
+  <div class="auth-bg">
+    <div class="auth-orb orb1"></div>
+    <div class="auth-orb orb2"></div>
+    <div class="auth-orb orb3"></div>
+  </div>
+  <div class="auth-container">
+    <div class="brand">
+      <div class="brand-icon">⬡</div>
+      <h1>ProNet</h1>
+      <p class="tagline">AI-Powered Professional Networking</p>
+    </div>
+
+    <div class="auth-tabs">
+      <button class="tab-btn active" onclick="switchTab('login')">Sign In</button>
+      <button class="tab-btn" onclick="switchTab('register')">Register</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="login-form" class="auth-form">
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="login-email" placeholder="you@example.com" autofocus onkeypress="if(event.key==='Enter') handleLogin()"/>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="login-password" placeholder="••••••••" onkeypress="if(event.key==='Enter') handleLogin()"/>
+      </div>
+      <button class="btn-primary" onclick="handleLogin()">Sign In</button>
+      <p class="demo-note">Demo: use any email + password</p>
+    </div>
+
+    <!-- REGISTER -->
+    <div id="register-form" class="auth-form hidden">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" id="reg-firstname" placeholder="John" onkeypress="if(event.key==='Enter') handleRegister()"/>
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" id="reg-lastname" placeholder="Doe" onkeypress="if(event.key==='Enter') handleRegister()"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="reg-email" placeholder="you@example.com" onkeypress="if(event.key==='Enter') handleRegister()"/>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="reg-password" placeholder="••••••••" onkeypress="if(event.key==='Enter') handleRegister()"/>
+      </div>
+      <div class="form-group">
+        <label>Job Title</label>
+        <input type="text" id="reg-title" placeholder="Full Stack Developer" onkeypress="if(event.key==='Enter') handleRegister()"/>
+      </div>
+      <div class="form-group">
+        <label>Role</label>
+        <select id="reg-role">
+          <option value="employee">Employee</option>
+          <option value="recruiter">Recruiter</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Industry</label>
+        <select id="reg-industry">
+          <option value="">Select Industry</option>
+          <option>Technology</option>
+          <option>Finance</option>
+          <option>Healthcare</option>
+          <option>Education</option>
+          <option>Marketing</option>
+          <option>Design</option>
+          <option>Consulting</option>
+          <option>Retail</option>
+        </select>
+      </div>
+      <button class="btn-primary" onclick="handleRegister()">Create Account</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app-screen" class="screen hidden">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon small">⬡</div>
+      <span>ProNet</span>
+    </div>
+    <div class="user-mini" id="sidebar-user">
+      <div class="avatar-sm" id="sidebar-avatar">JD</div>
+      <div>
+        <div class="user-name-sm" id="sidebar-name">John Doe</div>
+        <div class="user-title-sm" id="sidebar-title">Developer</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="javascript:void(0)" class="nav-item active" onclick="showPage('feed')">
+        <span class="nav-icon">◈</span> Dashboard
+      </a>
+      <a href="javascript:void(0)" class="nav-item" onclick="showPage('profile')">
+        <span class="nav-icon">◉</span> Profile
+      </a>
+      <a href="#" class="nav-item" onclick="showPage('connections')">
+        <span class="nav-icon">◎</span> Companies
+      </a>
+      <a href="#" class="nav-item" onclick="showPage('recruiters')">
+        <span class="nav-icon">⌘</span> Recruiters
+      </a>
+      <a href="#" class="nav-item" onclick="showPage('employees')">
+        <span class="nav-icon">☰</span> Employees
+      </a>
+      <a href="#" class="nav-item" onclick="showPage('recommendations')">
+        <span class="nav-icon">✦</span> Recommended Jobs
+      </a>
+      <a href="#" class="nav-item" onclick="showPage('jobs')">
+        <span class="nav-icon">◆</span> Saved Jobs
+      </a>
+      <a href="#" class="nav-item" onclick="showPage('messages')">
+        <span class="nav-icon">◇</span> Messages
+        <span class="badge" id="msg-badge" style="display:none">3</span>
+      </a>
+    </nav>
+    <button class="btn-logout" onclick="handleLogout()">Sign Out</button>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- JOB SEARCH PAGE -->
+    <div id="page-feed" class="page active">
+      <div class="page-header">
+        <h2>Find Your Next Role</h2>
+        <span class="subtitle">Search real jobs, companies, and recruiters in one place</span>
+      </div>
+      <div class="search-hero">
+        <div class="search-row">
+          <div class="form-group search-field">
+            <label>What</label>
+            <input type="text" id="job-keyword" placeholder="Job title, skill, or company" oninput="searchJobs()" />
+          </div>
+          <div class="form-group search-field">
+            <label>Where</label>
+            <input type="text" id="job-location" placeholder="City, state, or remote" oninput="searchJobs()" />
+          </div>
+          <button class="btn-primary search-btn" onclick="searchJobs()">Search Jobs</button>
+        </div>
+      </div>
+      <div class="job-layout">
+        <div class="job-main">
+          <div id="search-results-grid" class="jobs-grid"></div>
+        </div>
+        <aside class="job-sidebar">
+          <div class="widget">
+            <h3 class="widget-title">Popular Filters</h3>
+            <div class="trend-item">Remote</div>
+            <div class="trend-item">Senior Engineer</div>
+            <div class="trend-item">Product Manager</div>
+            <div class="trend-item">Data Science</div>
+          </div>
+          <div class="widget">
+            <h3 class="widget-title">Top Companies</h3>
+            <div class="trend-item">Microsoft</div>
+            <div class="trend-item">Amazon</div>
+            <div class="trend-item">Deloitte</div>
+            <div class="trend-item">Adobe</div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- PROFILE PAGE -->
+    <div id="page-profile" class="page hidden">
+      <div class="page-header">
+        <h2>My Profile</h2>
+        <button class="btn-secondary" onclick="generateAISummary()">✦ Generate AI Summary</button>
+      </div>
+
+      <div class="profile-layout">
+        <div class="profile-card">
+          <div class="profile-cover"></div>
+          <div class="profile-info">
+            <div class="avatar-lg" id="profile-avatar">JD</div>
+            <div class="profile-details">
+              <h2 id="profile-name">John Doe</h2>
+              <p id="profile-title-display">Full Stack Developer</p>
+              <p id="profile-industry-display" class="muted">Technology</p>
+            </div>
+            <button class="btn-edit" onclick="toggleEditProfile()">Edit Profile</button>
+          </div>
+
+          <!-- AI Summary Box -->
+          <div id="ai-summary-box" class="ai-box hidden">
+            <div class="ai-label">✦ AI-Generated Summary</div>
+            <div id="ai-summary-text" class="ai-text"></div>
+            <div id="ai-insights" class="ai-insights"></div>
+          </div>
+
+          <!-- Edit Form -->
+          <div id="edit-profile-form" class="edit-form hidden">
+            <h3>Edit Profile</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label>First Name</label>
+                <input type="text" id="edit-firstname"/>
+              </div>
+              <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" id="edit-lastname"/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Job Title</label>
+              <input type="text" id="edit-title"/>
+            </div>
+            <div class="form-group">
+              <label>Industry</label>
+              <select id="edit-industry">
+                <option>Technology</option>
+                <option>Finance</option>
+                <option>Healthcare</option>
+                <option>Education</option>
+                <option>Marketing</option>
+                <option>Design</option>
+                <option>Consulting</option>
+                <option>Retail</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Bio</label>
+              <textarea id="edit-bio" rows="3" placeholder="Tell your professional story..."></textarea>
+            </div>
+            <div class="form-group">
+              <label>Location</label>
+              <input type="text" id="edit-location" placeholder="City, Country"/>
+            </div>
+            <div class="form-group">
+              <label>Experience Level</label>
+              <select id="edit-experience">
+                <option>Entry Level (0-2 years)</option>
+                <option>Mid Level (3-5 years)</option>
+                <option>Senior (6-10 years)</option>
+                <option>Lead/Principal (10+ years)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Skills (comma separated)</label>
+              <input type="text" id="edit-skills" placeholder="Python, React, Machine Learning..."/>
+            </div>
+            <div class="form-group">
+              <label>Interests (comma separated)</label>
+              <input type="text" id="edit-interests" placeholder="AI, Open Source, Startups..."/>
+            </div>
+            <div class="form-actions">
+              <button class="btn-primary" onclick="saveProfile()">Save Changes</button>
+              <button class="btn-ghost" onclick="toggleEditProfile()">Cancel</button>
+            </div>
+          </div>
+
+          <!-- Skills Section -->
+          <div class="profile-section">
+            <h3>Skills</h3>
+            <div id="skills-display" class="chips-container"></div>
+          </div>
+
+          <!-- Experience Section -->
+          <div class="profile-section">
+            <h3>Experience & Education</h3>
+            <div id="exp-display">
+              <div class="exp-entry">
+                <div class="exp-icon">💼</div>
+                <div>
+                  <strong id="exp-title-show">Full Stack Developer</strong>
+                  <p class="muted">Tech Company • 2020 – Present</p>
+                </div>
+              </div>
+              <div class="exp-entry">
+                <div class="exp-icon">🎓</div>
+                <div>
+                  <strong>B.Tech Computer Science</strong>
+                  <p class="muted">University • 2016 – 2020</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONNECTIONS PAGE -->
+    <div id="page-connections" class="page hidden">
+      <div class="page-header">
+        <h2>Connections</h2>
+        <span class="subtitle" id="connections-count">0 connections</span>
+      </div>
+      <div class="search-bar">
+        <input type="text" id="people-search" placeholder="Search professionals..." oninput="filterPeople()"/>
+        <button class="btn-secondary" onclick="openAddProfessionalModal()">+ Add Professional</button>
+      </div>
+      <div id="people-grid" class="people-grid"></div>
+    </div>
+
+    <!-- RECRUITERS PAGE -->
+    <div id="page-recruiters" class="page hidden">
+      <div class="page-header">
+        <h2>Recruiters</h2>
+        <span class="subtitle">Browse hiring managers and HR leaders</span>
+      </div>
+      <div class="search-bar">
+        <input type="text" id="recruiter-search" placeholder="Search recruiters..." oninput="filterRecruiters()"/>
+      </div>
+      <div id="recruiters-grid" class="people-grid"></div>
+    </div>
+
+    <!-- EMPLOYEES PAGE -->
+    <div id="page-employees" class="page hidden">
+      <div class="page-header">
+        <h2>Employees</h2>
+        <span class="subtitle">Browse professionals and potential collaborators</span>
+      </div>
+      <div class="search-bar">
+        <input type="text" id="employee-search" placeholder="Search employees..." oninput="filterEmployees()"/>
+      </div>
+      <div id="employees-grid" class="people-grid"></div>
+    </div>
+
+    <!-- AI RECOMMENDATIONS PAGE -->
+    <div id="page-recommendations" class="page hidden">
+      <div class="page-header">
+        <h2>AI Connection Recommendations</h2>
+        <span class="subtitle">Powered by K-Nearest Neighbors (KNN)</span>
+      </div>
+      <div class="ai-banner">
+        <div class="ai-banner-icon">✦</div>
+        <div>
+          <strong>Smart Matching Active</strong>
+          <p>KNN algorithm analyzing skills, industry, experience, and mutual connections</p>
+        </div>
+        <button class="btn-secondary" onclick="runKNNRecommendations()">Refresh Recommendations</button>
+      </div>
+      <div id="knn-info" class="knn-info hidden"></div>
+      <div id="recommendations-grid" class="people-grid"></div>
+    </div>
+
+    <!-- JOBS PAGE -->
+    <div id="page-jobs" class="page hidden">
+      <div class="page-header">
+        <h2>Jobs & Opportunities</h2>
+        <button class="btn-secondary" onclick="openPostJobModal()">+ Post Opportunity</button>
+      </div>
+      <div class="search-bar">
+        <input type="text" id="job-search" placeholder="Search jobs, companies, skills..." oninput="filterJobs()"/>
+        <select id="job-filter" onchange="filterJobs()">
+          <option value="">All Industries</option>
+          <option>Technology</option>
+          <option>Finance</option>
+          <option>Healthcare</option>
+          <option>Marketing</option>
+          <option>Design</option>
+        </select>
+      </div>
+      <div id="jobs-grid" class="jobs-grid"></div>
+    </div>
+
+    <!-- MESSAGES PAGE -->
+    <div id="page-messages" class="page hidden">
+      <div class="page-header">
+        <h2>Messages</h2>
+      </div>
+      <div class="messages-layout">
+        <div class="conversations-list" id="conversations-list"></div>
+        <div class="chat-area" id="chat-area">
+          <div class="chat-placeholder">
+            <div class="placeholder-icon">◇</div>
+            <p>Select a conversation to start messaging</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- POST JOB MODAL -->
+<div id="job-modal" class="modal-overlay hidden">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Post an Opportunity</h3>
+      <button class="modal-close" onclick="closeJobModal()">✕</button>
+    </div>
+    <div class="form-group">
+      <label>Job Title</label>
+      <input type="text" id="job-title-input" placeholder="Senior React Developer"/>
+    </div>
+    <div class="form-group">
+      <label>Company</label>
+      <input type="text" id="job-company-input" placeholder="Acme Corp"/>
+    </div>
+    <div class="form-group">
+      <label>Industry</label>
+      <select id="job-industry-input">
+        <option>Technology</option><option>Finance</option>
+        <option>Healthcare</option><option>Marketing</option><option>Design</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Location</label>
+      <input type="text" id="job-location-input" placeholder="Remote / City, Country"/>
+    </div>
+    <div class="form-group">
+      <label>Description</label>
+      <textarea id="job-desc-input" rows="3" placeholder="Role overview and requirements..."></textarea>
+    </div>
+    <div class="form-group">
+      <label>Required Skills (comma separated)</label>
+      <input type="text" id="job-skills-input" placeholder="React, Node.js, AWS"/>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-primary" onclick="postJob()">Post Job</button>
+      <button class="btn-ghost" onclick="closeJobModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD PROFESSIONAL MODAL -->
+<div id="add-user-modal" class="modal-overlay hidden">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Add Professional</h3>
+      <button class="modal-close" onclick="closeAddProfessionalModal()">✕</button>
+    </div>
+    <div class="form-group">
+      <label>First Name</label>
+      <input type="text" id="new-user-firstname" placeholder="Priya"/>
+    </div>
+    <div class="form-group">
+      <label>Last Name</label>
+      <input type="text" id="new-user-lastname" placeholder="Sharma"/>
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="new-user-email" placeholder="priya@example.com"/>
+    </div>
+    <div class="form-group">
+      <label>Role</label>
+      <select id="new-user-role">
+        <option value="employee">Employee</option>
+        <option value="recruiter">Recruiter</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Job Title</label>
+      <input type="text" id="new-user-title" placeholder="Machine Learning Engineer"/>
+    </div>
+    <div class="form-group">
+      <label>Industry</label>
+      <select id="new-user-industry">
+        <option>Technology</option>
+        <option>Finance</option>
+        <option>Healthcare</option>
+        <option>Education</option>
+        <option>Marketing</option>
+        <option>Design</option>
+        <option>Consulting</option>
+        <option>Retail</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Location</label>
+      <input type="text" id="new-user-location" placeholder="Bangalore, India"/>
+    </div>
+    <div class="form-group">
+      <label>Skills (comma separated)</label>
+      <input type="text" id="new-user-skills" placeholder="Python, TensorFlow, NLP"/>
+    </div>
+    <div class="form-group">
+      <label>Interests (comma separated)</label>
+      <input type="text" id="new-user-interests" placeholder="AI, Research, Mentoring"/>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-primary" onclick="saveNewProfessional()">Save Professional</button>
+      <button class="btn-ghost" onclick="closeAddProfessionalModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast hidden"></div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
